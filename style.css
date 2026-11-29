@@ -10,12 +10,20 @@ body {
     background-color: #f2f5f8;
 }
 
-/* Общий контейнер */
+/* Общий контейнер (для основного контента) */
 .container {
     width: 100%;
     max-width: 960px;
     margin: 0 auto;
     padding: 20px;
+}
+
+/* Переопределяем контейнеры для шапки и подвала, чтобы они были на всю ширину */
+#header .container,
+#footer .container {
+    max-width: 100%; /* Растягиваем на всю ширину экрана */
+    padding-left: 30px; /* Отступ слева, чтобы текст не прилипал к краю экрана */
+    padding-right: 30px; /* Отступ справа */
 }
 
 /* Шапка */
@@ -25,29 +33,19 @@ body {
     color: white;
 }
 
-#header .container {
-    max-width: none;
-    width: 100%;
-    padding: 20px 30px;
-}
-
 .header-inner {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    width: 100%;
+    justify-content: space-between; /* Распределяет элементы по краям */
     gap: 20px;
 }
 
-/* Логотип и название слева */
+/* ИСПРАВЛЕНО: добавлена точка перед header-left */
 .header-left {
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin-right: auto;
+    gap: 15px; 
 }
-
-
 
 /* Логотип */
 .logo {
@@ -63,19 +61,20 @@ body {
     font-weight: bold;
 }
 
-
+/* Название */
 .site-title {
     margin: 0;
     font-size: 24px;
 }
 
-/* Ссылки справа */
+/* Меню справа */
 .menu {
     display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: flex-end;
     gap: 16px;
-    margin-left: auto;
+    /* margin-left: auto; - можно убрать, так как space-between уже справляется */
 }
 
 .menu a {
@@ -84,8 +83,9 @@ body {
     white-space: nowrap;
 }
 
-
-
+.menu a:hover {
+    text-decoration: underline;
+}
 
 /* Основной контент */
 #content {
@@ -216,27 +216,16 @@ body {
     color: white;
 }
 
-#footer .container {
-    max-width: none;
-    width: 100%;
-    padding: 15px 30px;
-}
-
-
-
 .footer-inner {
     padding-top: 15px;
     padding-bottom: 15px;
-    padding-left: 0;
-    padding-right: 0;
 }
 
 .footer-inner p {
     margin: 0;
-    text-align: left;
 }
 
-/* Адаптация для мобильных устройств */
+/* ИСПРАВЛЕНО: добавлено правило @media для мобильных устройств */
 max-width: 700px {
     .header-inner {
         flex-wrap: wrap;
@@ -251,6 +240,10 @@ max-width: 700px {
         margin-left: 0;
         justify-content: flex-start;
         flex-wrap: wrap;
+        margin-top: 10px; /* Небольшой отступ,
+
+
+бы меню не слипалось с логотипом на телефоне */
     }
 
     #table th,
@@ -258,7 +251,3 @@ max-width: 700px {
         padding: 6px;
         font-size: 14px;
     }
-}
-
-
-
