@@ -210,10 +210,13 @@ header-left {
 .footer-inner {
     padding-top: 15px;
     padding-bottom: 15px;
+    padding-left: 0;
+    padding-right: 0;
 }
 
 .footer-inner p {
     margin: 0;
+    text-align: left;
 }
 
 /* Адаптация для мобильных устройств */
