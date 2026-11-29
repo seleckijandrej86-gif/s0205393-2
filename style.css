@@ -1,3 +1,7 @@
+/* =========================================
+   БАЗОВЫЕ СТИЛИ (MOBILE FIRST)
+   ========================================= */
+
 * {
     box-sizing: border-box;
 }
@@ -8,49 +12,45 @@ body {
     line-height: 1.6;
     color: #222;
     background-color: #f2f5f8;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
-/* Общий контейнер (для основного контента) */
+/* Общие настройки контейнера для мобильных (100% ширина) */
 .container {
     width: 100%;
-    max-width: 960px;
+    padding: 15px;
     margin: 0 auto;
-    padding: 20px;
 }
 
-/* Переопределяем контейнеры для шапки и подвала, чтобы они были на всю ширину */
-#header .container,
-#footer .container {
-    max-width: 100%; /* Растягиваем на всю ширину экрана */
-    padding-left: 30px; /* Отступ слева, чтобы текст не прилипал к краю экрана */
-    padding-right: 30px; /* Отступ справа */
-}
-
-/* Шапка */
-#header {
+/* Шапка, навигация, контент и футер занимают 100% ширины */
+#header, .menu, #content, #footer {
     width: 100%;
+}
+
+/* --- Шапка (Mobile) --- */
+#header {
     background-color: #304b6b;
     color: white;
 }
 
 .header-inner {
     display: flex;
-    align-items: center;
-    justify-content: space-between; /* Распределяет элементы по краям */
-    gap: 20px;
+    flex-direction: column; /* Элементы друг под другом */
+    align-items: flex-start;
+    gap: 15px;
 }
 
-/* ИСПРАВЛЕНО: добавлена точка перед header-left */
 .header-left {
     display: flex;
     align-items: center;
     gap: 15px; 
 }
 
-/* Логотип */
 .logo {
-    width: 60px;
-    height: 60px;
+    width: 50px;
+    height: 50px;
     flex-shrink: 0;
     border-radius: 50%;
     background-color: #e9bd54;
@@ -61,105 +61,82 @@ body {
     font-weight: bold;
 }
 
-/* Название */
 .site-title {
     margin: 0;
-    font-size: 24px;
+    font-size: 20px;
 }
 
-/* Меню справа */
+/* --- Навигация (Mobile) --- */
 .menu {
     display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 16px;
-    /* margin-left: auto; - можно убрать, так как space-between уже справляется */
+    flex-direction: column; /* Вертикальный список */
+    gap: 8px;
 }
 
 .menu a {
+    display: block;
     color: white;
     text-decoration: none;
-    white-space: nowrap;
+    padding: 10px 15px;
+    background-color: #45688f; /* Фон для кнопок меню (как на макете) */
+    border-radius: 4px;
 }
 
 .menu a:hover {
-    text-decoration: underline;
+    background-color: #557aa5;
 }
 
-/* Основной контент */
-#content {
-    background-color: white;
-    min-height: 500px;
+/* --- Основной контент (Mobile & Flex order) --- */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1; /* Чтобы футер всегда был внизу */
 }
 
 .block {
-    margin-bottom: 35px;
+    background-color: #fff; /* Белый фон для блоков */
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
+
+/* Требование 3: Таблица визуально выше списка ссылок */
+#table { order: 1; }
+#links { order: 2; }
+#form  { order: 3; }
 
 .block h2 {
     color: #304b6b;
     border-bottom: 2px solid #e9bd54;
     padding-bottom: 8px;
+    margin-top: 0;
 }
 
 /* Ссылки */
-#links a {
-    color: #1769aa;
-}
-
-#links li {
-    margin-bottom: 8px;
-}
-
-/* Изображения */
-.map-image {
-    display: block;
-    max-width: 100%;
-    height: auto;
-}
+#links a { color: #1769aa; }
+#links li { margin-bottom: 8px; }
+.map-image { display: block; max-width: 100%; height: auto; }
 
 /* Таблица */
 #table table {
     width: 100%;
     border-collapse: collapse;
 }
-
-#table th,
-#table td {
+#table th, #table td {
     border: 1px solid #888;
-    padding: 10px;
+    padding: 6px;
     text-align: left;
+    font-size: 14px;
 }
-
 #table th {
     background-color: #304b6b;
     color: white;
 }
-
-/* Чередование цветов строк */
-#table tbody tr:nth-child(odd) {
-    background-color: #e5edf5;
-}
-
-#table tbody tr:nth-child(even) {
-    background-color: #fff4d9;
-}
+#table tbody tr:nth-child(odd) { background-color: #e5edf5; }
+#table tbody tr:nth-child(even) { background-color: #fff4d9; }
 
 /* Форма */
-.contact-form {
-    max-width: 550px;
-}
-
-.contact-form p {
-    margin: 0 0 18px;
-}
-
-.contact-form label {
-    display: inline-block;
-    margin-bottom: 5px;
-}
-
 .contact-form input[type="text"],
 .contact-form input[type="tel"],
 .contact-form input[type="email"],
@@ -168,35 +145,18 @@ body {
 .contact-form textarea {
     display: block;
     width: 100%;
-    max-width: 100%;
     padding: 10px;
     border: 1px solid #aaa;
     border-radius: 4px;
     font: inherit;
+    margin-top: 5px;
 }
-
-.contact-form fieldset {
-    margin: 0 0 18px;
-    border: 1px solid #aaa;
-    border-radius: 4px;
-}
-
-.contact-form fieldset label {
-    margin-right: 15px;
-}
-
-.contact-form select[multiple] {
-    min-height: 150px;
-}
-
-.contact-form small {
-    display: block;
-    margin-top: 6px;
-    color: #555;
-}
-
+.contact-form p { margin: 0 0 15px; }
+.contact-form fieldset { margin: 0 0 15px; border: 1px solid #aaa; border-radius: 4px; }
+.contact-form select[multiple] { min-height: 120px; }
 .contact-form button {
-    padding: 11px 24px;
+    width: 100%; /* Кнопка на всю ширину для мобильных */
+    padding: 12px;
     border: none;
     border-radius: 4px;
     background-color: #304b6b;
@@ -204,50 +164,79 @@ body {
     font-size: 16px;
     cursor: pointer;
 }
+.contact-form button:hover { background-color: #45688f; }
 
-.contact-form button:hover {
-    background-color: #45688f;
-}
-
-/* Подвал */
+/* --- Подвал (Mobile) --- */
 #footer {
-    width: 100%;
     background-color: #304b6b;
     color: white;
+    text-align: center;
 }
+.footer-inner p { margin: 0; }
 
-.footer-inner {
-    padding-top: 15px;
-    padding-bottom: 15px;
-}
+/* =========================================
+   ПЛАНШЕТЫ И ДЕСКТОПЫ (MEDIA QUERY)
+   ========================================= */
+min-width: 768px {
+    
+    /* Возвращаем ограничение ширины для контейнера */
+    .container {
+        max-width: 960px;
+        padding: 20px 30px;
+    }
 
-.footer-inner p {
-    margin: 0;
-}
-
-/* ИСПРАВЛЕНО: добавлено правило @media для мобильных устройств */
-max-width: 700px {
+    /* Шапка в строку */
     .header-inner {
-        flex-wrap: wrap;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items:
+
+
+nter;
     }
 
-    .site-title {
-        font-size: 20px;
-    }
-
+    /* Навигация в строку (как в предыдущем задании) */
     .menu {
-        width: 100%;
-        margin-left: 0;
-        justify-content: flex-start;
-        flex-wrap: wrap;
-        margin-top: 10px; /* Небольшой отступ,
-
-
-бы меню не слипалось с логотипом на телефоне */
+        flex-direction: row;
+        gap: 16px;
+    }
+    .menu a {
+        padding: 0;
+        background-color: transparent;
+    }
+    .menu a:hover {
+        text-decoration: underline;
+        background-color: transparent;
     }
 
-    #table th,
-    #table td {
-        padding: 6px;
-        font-size: 14px;
+    /* Отменяем свойство order, возвращаем стандартный порядок документа */
+    #table { order: 0; }
+    #links { order: 0; }
+    #form  { order: 0; }
+
+    /* Возвращаем оформление блоков для десктопа */
+    .block {
+        padding: 0;
+        margin-bottom: 35px;
+        background-color: transparent;
+        box-shadow: none;
     }
+
+    /* Настройки таблицы для десктопа */
+    #table th, #table td {
+        padding: 10px;
+        font-size: 16px;
+    }
+
+    /* Форма (кнопка и поля) */
+    .contact-form {
+        max-width: 550px;
+    }
+    .contact-form button {
+        width: auto; /* Возвращаем кнопке стандартный размер */
+        padding: 11px 24px;
+    }
+    .footer-inner {
+        text-align: left;
+    }
+} ce
