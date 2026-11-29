@@ -25,18 +25,29 @@ body {
     color: white;
 }
 
+#header .container {
+    max-width: none;
+    width: 100%;
+    padding: 20px 30px;
+}
+
 .header-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    width: 100%;
     gap: 20px;
 }
-header-left {
+
+/* Логотип и название слева */
+.header-left {
     display: flex;
     align-items: center;
-    gap: 15px; /* Расстояние между кружком и текстом */
+    gap: 15px;
     margin-right: auto;
 }
+
+
 
 /* Логотип */
 .logo {
@@ -52,16 +63,15 @@ header-left {
     font-weight: bold;
 }
 
-/* Название */
+
 .site-title {
     margin: 0;
     font-size: 24px;
 }
 
-/* Меню справа */
+/* Ссылки справа */
 .menu {
     display: flex;
-    flex-direction: row;
     align-items: center;
     justify-content: flex-end;
     gap: 16px;
@@ -74,9 +84,8 @@ header-left {
     white-space: nowrap;
 }
 
-.menu a:hover {
-    text-decoration: underline;
-}
+
+
 
 /* Основной контент */
 #content {
@@ -206,6 +215,14 @@ header-left {
     background-color: #304b6b;
     color: white;
 }
+
+#footer .container {
+    max-width: none;
+    width: 100%;
+    padding: 15px 30px;
+}
+
+
 
 .footer-inner {
     padding-top: 15px;
