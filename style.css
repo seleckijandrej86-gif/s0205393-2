@@ -1,6 +1,5 @@
 /* =========================================
-   БАЗОВЫЕ СТИЛИ (MOBILE FIRST)
-   По умолчанию применяются к смартфонам
+   МОБИЛЬНЫЕ УСТРОЙСТВА (MOBILE FIRST - БАЗА)
    ========================================= */
 
 * {
@@ -13,25 +12,23 @@ body {
     line-height: 1.6;
     color: #222;
     background-color: #f2f5f8;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
 }
 
-/* На мобильных все контейнеры занимают 100% ширины */
+/* На мобильных занимает 100% ширины */
 .container {
     width: 100%;
     padding: 15px;
     margin: 0 auto;
 }
 
-/* --- Шапка (Mobile) --- */
-#header {
+/* Шапка и подвал на всю ширину */
+#header, #footer {
     width: 100%;
     background-color: #304b6b;
     color: white;
 }
 
+/* --- Мобильная шапка --- */
 .header-inner {
     display: flex;
     flex-direction: column; /* Элементы друг под другом */
@@ -45,8 +42,8 @@ body {
 }
 
 .logo {
-    width: 60px;
-    height: 60px;
+    width: 50px;
+    height: 50px;
     flex-shrink: 0;
     border-radius: 50%;
     background-color: #e9bd54;
@@ -62,19 +59,19 @@ body {
     font-size: 20px;
 }
 
-/* --- Навигация (Mobile) --- */
+/* --- Мобильное меню (вертикальный список) --- */
 .menu {
     display: flex;
-    flex-direction: column; /* Ссылки вертикальным списком */
+    flex-direction: column; /* Ссылки в столбик */
     width: 100%;
-    gap: 5px;
+    gap: 8px;
 }
 
 .menu a {
     color: white;
     text-decoration: none;
     padding: 10px;
-    background-color: #45688f; /* Визуально выделяем кнопки меню */
+    background-color: #45688f; /* Синий фон для наглядности */
     border-radius: 4px;
     display: block;
 }
@@ -85,11 +82,11 @@ body {
 
 /* --- Основной контент (Mobile) --- */
 #content {
-    width: 100%;
     background-color: white;
-    flex: 1;
+    width: 100%;
 }
 
+/* Делаем main Flex-контейнером для сортировки */
 .main-content {
     display: flex;
     flex-direction: column;
@@ -100,29 +97,26 @@ body {
     padding: 0 15px;
 }
 
-/* Задание 3: Свойство order для изменения визуального порядка */
-/* В HTML ссылки идут первыми (1), но на смартфоне таблица должна быть выше (order: 1) */
-#table { order: 1; }
-#links { order: 2; }
-#form  { order: 3; }
-
-/* Типографика */
 .block h2 {
     color: #304b6b;
     border-bottom: 2px solid #e9bd54;
     padding-bottom: 8px;
 }
 
-/* Ссылки */
+/* ЗАДАНИЕ 3: Меняем порядок в HTML потоке */
+#table { order: 1; } /* Таблица поднимается на первое место */
+#links { order: 2; } /* Список ссылок идет вторым */
+#form  { order: 3; } /* Форма третьей */
+
+/* Остальные стили для мобильных */
 #links a { color: #1769aa; }
 #links li { margin-bottom: 8px; }
 .map-image { display: block; max-width: 100%; height: auto; }
 
-/* Таблица (Mobile) */
 #table table { width: 100%; border-collapse: collapse; }
 #table th, #table td {
     border: 1px solid #888;
-    padding: 8px;
+    padding: 6px;
     text-align: left;
     font-size: 14px;
 }
@@ -130,7 +124,6 @@ body {
 #table tbody tr:nth-child(odd) { background-color: #e5edf5; }
 #table tbody tr:nth-child(even) { background-color: #fff4d9; }
 
-/* Форма (Mobile) */
 .contact-form { padding: 0 15px; }
 .contact-form p { margin: 0 0 18px; }
 .contact-form label { display: inline-block; margin-bottom: 5px; }
@@ -152,7 +145,7 @@ body {
 .contact-form select[multiple] { min-height: 150px; }
 .contact-form small { display: block; margin-top: 6px; color: #555; }
 .contact-form button {
-    width: 100%; /* На мобильных кнопка на всю ширину */
+    width: 100%; /* Кнопка на весь экран на телефоне */
     padding: 11px 24px;
     border: none;
     border-radius: 4px;
@@ -163,43 +156,36 @@ body {
 }
 .contact-form button:hover { background-color: #45688f; }
 
-/* --- Подвал (Mobile) --- */
-#footer {
-    width: 100%;
-    background-color: #304b6b;
-    color: white;
-}
 .footer-inner {
     padding-top: 15px;
     padding-bottom: 15px;
-    text-align: center; /* По центру на мобильных */
+    text-align: center; /* Текст по центру на телефоне */
 }
 .footer-inner p { margin: 0; }
 
 /* =========================================
-   MEDIA QUERY (ПЛАНШЕТЫ И ДЕСКТОПЫ)
-   Возвращаем стили из предыдущего задания
+   ПЛАНШЕТЫ И КОМПЬЮТЕРЫ (МИН. ШИРИНА 700PX)
+   Здесь ваше оригинальное оформление
    ========================================= */
-min-width: 700px
-
-
-{
+min-width: 700px {
     
-    /* Ограничиваем ширину контейнера */
+    /* Ваши оригинальные стили контейнера */
     .container {
         max-width: 960px;
         padding: 20px;
     }
 
-    /* Растягиваем шапку и подвал на всю ширину */
-    #header .container,
+    /* Переопределяем контейнеры шапки и подвала */
+
+
+ader .container,
     #footer .container {
         max-width: 100%;
         padding-left: 30px;
         padding-right: 30px;
     }
 
-    /* Шапка в строку */
+    /* Оригинальная шапка (в строку) */
     .header-inner {
         flex-direction: row;
         align-items: center;
@@ -207,7 +193,9 @@ min-width: 700px
         gap: 20px;
     }
 
-    /* Навигация в строку */
+    .site-title { font-size: 24px; }
+
+    /* Оригинальное меню (в строку) */
     .menu {
         flex-direction: row;
         align-items: center;
@@ -216,47 +204,45 @@ min-width: 700px
         width: auto;
     }
 
-    /* Убираем фон кнопок у меню на десктопе */
     .menu a {
         padding: 0;
-        background-color: transparent;
+        background-color: transparent; /* Убираем синий фон кнопок */
         white-space: nowrap;
     }
+    
     .menu a:hover {
         background-color: transparent;
         text-decoration: underline;
     }
 
-    /* Убираем внутренние отступы у блоков (как было изначально) */
+    /* Оригинальные блоки */
     .block {
         margin-bottom: 35px;
-        padding: 0; 
+        padding: 0; /* Убираем мобильные отступы */
     }
 
-    /* Отменяем order, чтобы порядок стал как в HTML */
-    #table { order: 0; }
-    #links { order: 0; }
-    #form  { order: 0; }
+    /* Отменяем визуальную сортировку (возвращаем как в HTML) */
+    #table { order: initial; }
+    #links { order: initial; }
+    #form  { order: initial; }
 
-    /* Таблица на десктопе */
+    /* Оригинальная таблица */
     #table th, #table td {
         padding: 10px;
         font-size: 16px;
     }
 
-    /* Форма на десктопе */
+    /* Оригинальная форма */
     .contact-form {
-        padding: 0;
         max-width: 550px;
+        padding: 0;
     }
     .contact-form button {
         width: auto; /* Кнопка возвращается к обычному размеру */
     }
 
-    /* Подвал на десктопе */
+    /* Оригинальный подвал */
     .footer-inner {
         text-align: left;
     }
 }
-
-
