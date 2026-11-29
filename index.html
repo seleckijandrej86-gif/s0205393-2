@@ -24,13 +24,13 @@
         </div>
     </header>
 
-    <!-- Основной контент -->
-    <!-- ДОБАВЛЕН класс main-content для Flexbox -->
+    <!-- Основной контент (Добавлен класс main-content для Flex-сортировки) -->
     <main id="content" class="container main-content">
 
-        <!-- Список гиперссылок (идет первым в HTML) -->
+        <!-- Список гиперссылок -->
         <section id="links" class="block">
             <h2>Список гиперссылок</h2>
+
             <ul>
                 <li><a href="http://kubsu.ru">Главная страница КУБГУ (HTTP)</a></li>
                 <li><a href="https://kubsu.ru">Главная страница КУБГУ (HTTPS)</a></li>
@@ -50,6 +50,7 @@
                 <li><a href="../../page.html">Страница двумя уровнями выше</a></li>
                 <li><p>Узнать больше об университете можно на <a href="https://kubsu.ru">официальном сайте Кубанского государственного университета</a>.</p></li>
                 <li><a href="https://developer.mozilla.org/ru/docs/Web/HTML#ссылки">Раздел о ссылках на MDN</a></li>
+
                 <li>
                    <p>КубГУ и Википедия:</p>
                    <img src="images.png" alt="Логотипы КубГУ и Википедии" width="1179" height="592" usemap="#logomap" class="map-image">
@@ -58,6 +59,7 @@
                        <area shape="circle" coords="885,296,190" href="https://ru.wikipedia.org/" alt="Википедия" title="Перейти в Википедию" target="_blank">
                    </map>
                 </li>
+
                 <li><a href="">Ссылка с пустым href</a></li>
                 <li><a>Ссылка без href</a></li>
                 <li><a href="https://example.com" rel="nofollow">Ссылка с rel="nofollow"</a></li>
@@ -74,15 +76,14 @@
             </ul>
         </section>
 
-        <!-- Таблица (идет второй в HTML, но
+        <!-- Таблица -->
+        <section id="table" class="block
 КубГУ
 kubsu.ru
 
 
-мобильных будет первой) -->
-        <section id="table" class="block">
-            <h2>Таблица</h2>
-            <table border="1" cellspacing="0">
+<h2>Таблица</h2>
+            <table border="1" cellspacing="0" cellpadding="5">
                 <thead>
                     <tr>
                         <th>№</th>
@@ -135,7 +136,7 @@ kubsu.ru
                     <small>Для выбора нескольких вариантов удерживайте Ctrl (или Command на macOS).</small>
                 </p>
 
-                <p><label for="biography">Биография:</label><textarea id="biography" name="biography" rows="5" placeholder="Расскажите о себе..."></textarea></p>
+                <p><label for="biography">Биография:</label><textarea id="biography" name="biography" rows="5" cols="40" placeholder="Расскажите о себе..."></textarea></p>
                 <p><label><input type="checkbox" name="contract" value="accepted" required> С контрактом ознакомлен(а)</label></p>
                 <p><button type="submit">Сохранить</button></p>
             </form>
@@ -145,10 +146,8 @@ kubsu.ru
     <!-- Подвал -->
     <footer id="footer">
         <div class="container footer-inner">
-            <!-- Изменил имя для соответствия макету на фото -->
             <p>(c) Сергей Синица</p> 
         </div>
     </footer>
-
 </body>
-</html> на
+</html>">
