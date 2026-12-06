@@ -1,7 +1,3 @@
-/* =========================================
-   МОБИЛЬНЫЕ УСТРОЙСТВА (MOBILE FIRST - БАЗА)
-   ========================================= */
-
 * {
     box-sizing: border-box;
 }
@@ -14,36 +10,46 @@ body {
     background-color: #f2f5f8;
 }
 
-/* На мобильных занимает 100% ширины */
+/* Общий контейнер (для основного контента) */
 .container {
     width: 100%;
-    padding: 15px;
+    max-width: 960px;
     margin: 0 auto;
+    padding: 20px;
 }
 
-/* Шапка и подвал на всю ширину */
-#header, #footer {
+/* Переопределяем контейнеры для шапки и подвала, чтобы они были на всю ширину */
+#header .container,
+#footer .container {
+    max-width: 100%;
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+/* Шапка */
+#header {
     width: 100%;
     background-color: #304b6b;
     color: white;
 }
 
-/* --- Мобильная шапка --- */
 .header-inner {
     display: flex;
-    flex-direction: column; /* Элементы друг под другом */
-    gap: 15px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
 }
 
 .header-left {
     display: flex;
     align-items: center;
-    gap: 15px; 
+    gap: 15px;
 }
 
+/* Логотип */
 .logo {
-    width: 50px;
-    height: 50px;
+    width: 60px;
+    height: 60px;
     flex-shrink: 0;
     border-radius: 50%;
     background-color: #e9bd54;
@@ -54,47 +60,39 @@ body {
     font-weight: bold;
 }
 
+/* Название */
 .site-title {
     margin: 0;
-    font-size: 20px;
+    font-size: 24px;
 }
 
-/* --- Мобильное меню (вертикальный список) --- */
+/* Меню справа */
 .menu {
     display: flex;
-    flex-direction: column; /* Ссылки в столбик */
-    width: 100%;
-    gap: 8px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
 }
 
 .menu a {
     color: white;
     text-decoration: none;
-    padding: 10px;
-    background-color: #45688f; /* Синий фон для наглядности */
-    border-radius: 4px;
-    display: block;
+    white-space: nowrap;
 }
 
 .menu a:hover {
-    background-color: #557aa5;
+    text-decoration: underline;
 }
 
-/* --- Основной контент (Mobile) --- */
+/* Основной контент */
 #content {
     background-color: white;
-    width: 100%;
-}
-
-/* Делаем main Flex-контейнером для сортировки */
-.main-content {
-    display: flex;
-    flex-direction: column;
+    min-height: 500px;
 }
 
 .block {
-    margin-bottom: 25px;
-    padding: 0 15px;
+    margin-bottom: 35px;
 }
 
 .block h2 {
@@ -103,30 +101,63 @@ body {
     padding-bottom: 8px;
 }
 
-/* ЗАДАНИЕ 3: Меняем порядок в HTML потоке */
-#table { order: 1; } /* Таблица поднимается на первое место */
-#links { order: 2; } /* Список ссылок идет вторым */
-#form  { order: 3; } /* Форма третьей */
-
-/* Остальные стили для мобильных */
-#links a { color: #1769aa; }
-#links li { margin-bottom: 8px; }
-.map-image { display: block; max-width: 100%; height: auto; }
-
-#table table { width: 100%; border-collapse: collapse; }
-#table th, #table td {
-    border: 1px solid #888;
-    padding: 6px;
-    text-align: left;
-    font-size: 14px;
+/* Ссылки */
+#links a {
+    color: #1769aa;
 }
-#table th { background-color: #304b6b; color: white; }
-#table tbody tr:nth-child(odd) { background-color: #e5edf5; }
-#table tbody tr:nth-child(even) { background-color: #fff4d9; }
 
-.contact-form { padding: 0 15px; }
-.contact-form p { margin: 0 0 18px; }
-.contact-form label { display: inline-block; margin-bottom: 5px; }
+#links li {
+    margin-bottom: 8px;
+}
+
+/* Изображения */
+.map-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Таблица */
+#table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#table th,
+#table td {
+    border: 1px solid #888;
+    padding: 10px;
+    text-align: left;
+}
+
+#table th {
+    background-color: #304b6b;
+    color: white;
+}
+
+/* Чередование цветов строк */
+#table tbody tr:nth-child(odd) {
+    background-color: #e5edf5;
+}
+
+#table tbody tr:nth-child(even) {
+    background-color: #fff4d9;
+}
+
+/* Форма */
+.contact-form {
+    max-width: 550px;
+}
+
+.contact-form p {
+    margin: 0 0 18px;
+}
+
+.contact-form label {
+    display: inline-block;
+    margin-bottom: 5px;
+}
+
 .contact-form input[type="text"],
 .contact-form input[type="tel"],
 .contact-form input[type="email"],
@@ -135,17 +166,34 @@ body {
 .contact-form textarea {
     display: block;
     width: 100%;
+    max-width: 100%;
     padding: 10px;
     border: 1px solid #aaa;
     border-radius: 4px;
     font: inherit;
 }
-.contact-form fieldset { margin: 0 0 18px; border: 1px solid #aaa; border-radius: 4px; }
-.contact-form fieldset label { margin-right: 15px; }
-.contact-form select[multiple] { min-height: 150px; }
-.contact-form small { display: block; margin-top: 6px; color: #555; }
+
+.contact-form fieldset {
+    margin: 0 0 18px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+}
+
+.contact-form fieldset label {
+    margin-right: 15px;
+}
+
+.contact-form select[multiple] {
+    min-height: 150px;
+}
+
+.contact-form small {
+    display: block;
+    margin-top: 6px;
+    color: #555;
+}
+
 .contact-form button {
-    width: 100%; /* Кнопка на весь экран на телефоне */
     padding: 11px 24px;
     border: none;
     border-radius: 4px;
@@ -154,95 +202,23 @@ body {
     font-size: 16px;
     cursor: pointer;
 }
-.contact-form button:hover { background-color: #45688f; }
+
+.contact-form button:hover {
+    background-color: #45688f;
+}
+
+/* Подвал */
+#footer {
+    width: 100%;
+    background-color: #304b6b;
+    color: white;
+}
 
 .footer-inner {
     padding-top: 15px;
     padding-bottom: 15px;
-    text-align: center; /* Текст по центру на телефоне */
 }
-.footer-inner p { margin: 0; }
 
-/* =========================================
-   ПЛАНШЕТЫ И КОМПЬЮТЕРЫ (МИН. ШИРИНА 700PX)
-   Здесь ваше оригинальное оформление
-   ========================================= */
-@media (min-width: 700px)  {
-    
-    /* Ваши оригинальные стили контейнера */
-    .container {
-        max-width: 960px;
-        padding: 20px;
-    }
-
-    /* Переопределяем контейнеры шапки и подвала */
-
-
-ader .container,
-    #footer .container {
-        max-width: 100%;
-        padding-left: 30px;
-        padding-right: 30px;
-    }
-
-    /* Оригинальная шапка (в строку) */
-    .header-inner {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
-    }
-
-    .site-title { font-size: 24px; }
-
-    /* Оригинальное меню (в строку) */
-    .menu {
-        flex-direction: row;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 16px;
-        width: auto;
-    }
-
-    .menu a {
-        padding: 0;
-        background-color: transparent; /* Убираем синий фон кнопок */
-        white-space: nowrap;
-    }
-    
-    .menu a:hover {
-        background-color: transparent;
-        text-decoration: underline;
-    }
-
-    /* Оригинальные блоки */
-    .block {
-        margin-bottom: 35px;
-        padding: 0; /* Убираем мобильные отступы */
-    }
-
-    /* Отменяем визуальную сортировку (возвращаем как в HTML) */
-    #table { order: initial; }
-    #links { order: initial; }
-    #form  { order: initial; }
-
-    /* Оригинальная таблица */
-    #table th, #table td {
-        padding: 10px;
-        font-size: 16px;
-    }
-
-    /* Оригинальная форма */
-    .contact-form {
-        max-width: 550px;
-        padding: 0;
-    }
-    .contact-form button {
-        width: auto; /* Кнопка возвращается к обычному размеру */
-    }
-
-    /* Оригинальный подвал */
-    .footer-inner {
-        text-align: left;
-    }
+.footer-inner p {
+    margin: 0;
 }
