@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Гиперссылки и форма — задание 3</title>
+    <title>Гиперссылки и форма — задание 2</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,77 +13,453 @@
        <div class="container header-inner">
             <div class="header-left">
                 <div class="logo">Лого</div>
-                <h1 class="site-title">Название сайта</h1>
+                <h1 class="site-title">Мой учебный сайт</h1>
             </div>
 
             <nav class="menu">
-                <a href="#links">Ссылка меню 1</a>
+                <a href="#links">Ссылка 1</a>
                 <a href="#table">Ссылка 2</a>
                 <a href="#form">Ссылка 3</a>
             </nav>
         </div>
     </header>
 
-    <!-- Основной контент (Добавлен класс main-content для Flex-сортировки) -->
-    <main id="content" class="container main-content">
+    <!-- Основной контент -->
+    <main id="content" class="container">
 
         <!-- Список гиперссылок -->
         <section id="links" class="block">
             <h2>Список гиперссылок</h2>
 
             <ul>
-                <li><a href="http://kubsu.ru">Главная страница КУБГУ (HTTP)</a></li>
-                <li><a href="https://kubsu.ru">Главная страница КУБГУ (HTTPS)</a></li>
                 <li>
-                    <a href="https://kubsu.ru">
-                        <img src="https://kubsu.ru/sites/default/files/logo.png" alt="Логотип КУБГУ" width="150">
+                    <a href="http://kubsu.ru">
+                        Главная страница КУБГУ (HTTP)
                     </a>
                 </li>
-                <li><a href="/about.html">Внутренняя страница сайта</a></li>
-                <li><a href="/">Главная страница сайта</a></li>
-                <li><a href="#form">Перейти к форме</a></li>
-                <li><a href="/search?name=Ivan&amp;age=20&amp;city=Krasnodar">Ссылка с тремя параметрами</a></li>
-                <li><a href="/page?id=123">Страница с параметром id</a></li>
-                <li><a href="page.html">Страница в текущем каталоге</a></li>
-                <li><a href="about/page.html">Страница в каталоге about</a></li>
-                <li><a href="../page.html">Страница уровнем выше</a></li>
-                <li><a href="../../page.html">Страница двумя уровнями выше</a></li>
-                <li><p>Узнать больше об университете можно на <a href="https://kubsu.ru">официальном сайте Кубанского государственного университета</a>.</p></li>
-                <li><a href="https://developer.mozilla.org/ru/docs/Web/HTML#ссылки">Раздел о ссылках на MDN</a></li>
 
+                <li>
+                    <a href="https://kubsu.ru">
+                        Главная страница КУБГУ (HTTPS)
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://kubsu.ru">
+                        <img
+                            src="https://kubsu.ru/sites/default/files/logo.png"
+                            alt="Логотип КУБГУ"
+                            width="150"
+                        >
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/about.html">Внутренняя страница сайта</a>
+                </li>
+
+                <li>
+                    <a href="/">Главная страница сайта</a>
+                </li>
+
+                <li>
+                    <a href="#form">Перейти к форме</a>
+                </li>
+
+                <li>
+                    <a href="/search?name=Ivan&amp;age=20&amp;city=Krasnodar">
+                        Ссылка с тремя параметрами
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/page?id=123">Страница с параметром id</a>
+                </li>
+
+                <li>
+                    <a href="page.html">Страница в текущем каталоге</a>
+                </li>
+
+                <li>
+                    <a href="about/page.html">Страница в каталоге about</a>
+                </li>
+
+                <li>
+                    <a href="../page.html">Страница уровнем выше</a>
+                </li>
+
+                <li>
+                    <a href="../../page.html">Страница двумя уровнями выше</a>
+                </li>
+
+                <li>
+                    <p>
+                        Узнать больше об университете можно на
+                        <a href="https://kubsu.ru">
+                            официальном сайте Кубанского государственного
+                            университета
+                        </a>.
+                    </p>
+                </li>
+
+                <li>
+                    <a href="https://developer.mozilla.org/ru/docs/Web/HTML#ссылки">
+                        Раздел о ссылках на MDN
+                    </a>
+                </li>
+
+                <!-- Карта изображений -->
                 <li>
                    <p>КубГУ и Википедия:</p>
-                   <img src="images.png" alt="Логотипы КубГУ и Википедии" width="1179" height="592" usemap="#logomap" class="map-image">
-                   <map name="logomap" id="logomap">
-                       <area shape="rect" coords="0,0,589,592" href="https://kubsu.ru/" alt="КубГУ" title="Перейти на сайт КубГУ" target="_blank">
-                       <area shape="circle" coords="885,296,190" href="https://ru.wikipedia.org/" alt="Википедия" title="Перейти в Википедию" target="_blank">
-                   </map>
+
+<img 
+    src="images.png" 
+    alt="Логотипы КубГУ и Википедии" 
+    width="1179" 
+    height="592" 
+    usemap="#logomap" 
+    class="map-image"
+>
+
+<map name="logomap" id="logomap">
+    <!-- Зона для КубГУ (прямоугольник) -->
+    <area 
+        shape="rect" 
+        coords="0,0,589,592" 
+        href="https://kubsu.ru/" 
+        alt="КубГУ" 
+        title="Перейти на сайт КубГУ" 
+        target="_blank"
+    >
+    
+    <!-- Зона для Википедии (круг) -->
+    <area 
+        shape="circle" 
+        coords="885,296,190" 
+        href="https://ru.wikipedia.org/" 
+        alt="Википедия" 
+        title="Перейти в Википедию" 
+        target="_blank"
+    >
+</map>
                 </li>
 
-                <li><a href="">Ссылка с пустым href</a></li>
-                <li><a>Ссылка без href</a></li>
-                <li><a href="https://example.com" rel="nofollow">Ссылка с rel="nofollow"</a></li>
-                <li><a href="https://example.com" rel="noindex">Ссылка с rel="noindex"</a></li>
                 <li>
-                    <p>Нумерованный список ссылок с подсказками title:</p>
-                    <ol>
-                        <li><a href="https://kubsu.ru" title="Официальный сайт Кубанского государственного университета">Сайт КУБГУ</a></li>
-                        <li><a href="https://developer.mozilla.org" title="Справочник по HTML, CSS и JavaScript">MDN Web Docs</a></li>
-                        <li><a href="https://html.spec.whatwg.org/" title="Официальная спецификация HTML">Спецификация HTML</a></li>
-                    </ol>
-                </li>
-                <li><a href="ftp://username:password@ftp.example.com/file.txt">Файл на FTP-сервере</a></li>
-            </ul>
-        </section>
-
-        <!-- Таблица -->
-        <section id="table" class="block
 КубГУ
 kubsu.ru
 
 
-<h2>Таблица</h2>
-            <table border="1" cellspacing="0" cellpadding="5">
+box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #222;
+    background-color: #f2f5f8;
+}
+
+/* Общий контейнер (для основного контента) */
+.container {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Переопределяем контейнеры для шапки и подвала, чтобы они были на всю ширину */
+#header .container,
+#footer .container {
+    max-width: 100%; /* Растягиваем на всю ширину экрана */
+    padding-left: 30px; /* Отступ слева, чтобы текст не прилипал к краю экрана */
+    padding-right: 30px; /* Отступ справа */
+}
+
+/* Шапка */
+#header {
+    width: 100%;
+    background-color: #304b6b;
+    color: white;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Распределяет элементы по краям */
+    gap: 20px;
+}
+
+/* ИСПРАВЛЕНО: добавлена точка перед header-left */
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px; 
+}
+
+/* Логотип */
+.logo {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #e9bd54;
+    color: #304b6b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* Название */
+.site-title {
+    margin: 0;
+    font-size: 24px;
+}
+
+/* Меню справа */
+.menu {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    /* margin-left: auto; - можно убрать, так как space-between уже справляется */
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.menu a:hover {
+    text-decoration: underline;
+}
+
+/* Основной контент */
+#content {
+    background-color: white;
+    min-height: 500px;
+}
+
+.block {
+    margin-bottom: 35px;
+}
+
+.block h2 {
+    color: #304b6b;
+    border-bottom: 2px solid #e9bd54;
+    padding-bottom: 8px;
+}
+
+/* Ссылки */
+#links a {
+    color: #1769aa;
+}
+
+#links li {
+    margin-bottom: 8px;
+}
+
+/* Изображения */
+.map-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Таблица */
+#table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#table th,
+#table td {
+    border: 1px solid #888;
+    padding: 10px;
+    text-align: left;
+}
+
+#table th {
+    background-color: #304b6b;
+    color: white;
+}
+
+/* Чередование цветов строк */
+#table tbody tr:nth-child(odd) {
+    background-color: #e5edf5;
+}
+
+#table tbody tr:nth-child(even) {
+    background-color: #fff4d9;
+}
+
+/* Форма */
+.contact-form {
+    max-width: 550px;
+}
+
+.contact-form p {
+    margin: 0 0 18px;
+}
+
+.contact-form label {
+    display: inline-block;
+    margin-bottom: 5px;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="tel"],
+.contact-form input[type="email"],
+.contact-form input[type="date"],
+.contact-form select,
+.contact-form textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 10px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    font: inherit;
+}
+
+.contact-form fieldset {
+    margin: 0 0 18px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+}
+
+.contact-form fieldset label {
+    margin-right: 15px;
+}
+
+.contact-form select[multiple] {
+    min-height: 150px;
+}
+
+.contact-form small {
+    display: block;
+    margin-top: 6px;
+    color: #555;
+}
+
+.contact-form button {
+    padding: 11px 24px;
+    border: none;
+    border-radius: 4px;
+    background-color: #304b6b;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.contact-form button:hover {
+    background-color: #45688f;
+}
+
+/* Подвал */
+#footer {
+    width: 100%;
+    background-color: #304b6b;
+    color: white;
+}
+
+.footer-inner {
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+.footer-inner p {
+    margin: 0;
+}
+
+/* ИСПРАВЛЕНО: добавлено правило @media для мобильных устройств */
+max-width: 700px {
+    .header-inner {
+        flex-wrap: wrap;
+    }
+
+    .site-title {
+        font-size: 20px;
+    }
+
+    .menu {
+        width: 100%;
+        margin-left: 0;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        margin-top: 10px; /* Небольшой отступ,
+
+бы мен
+
+
+a href="">Ссылка с пустым href</a>
+                </li>
+
+                <li>
+                    <a>Ссылка без href</a>
+                </li>
+
+                <li>
+                    <a href="https://example.com" rel="nofollow">
+                        Ссылка с rel="nofollow"
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://example.com" rel="noindex">
+                        Ссылка с rel="noindex"
+                    </a>
+                </li>
+
+                <li>
+                    <p>Нумерованный список ссылок с подсказками title:</p>
+
+                    <ol>
+                        <li>
+                            <a
+                                href="https://kubsu.ru"
+                                title="Официальный сайт Кубанского государственного университета"
+                            >
+                                Сайт КУБГУ
+                            </a>
+                        </li>
+
+                        <li>
+                            <a
+                                href="https://developer.mozilla.org"
+                                title="Справочник по HTML, CSS и JavaScript"
+                            >
+                                MDN Web Docs
+                            </a>
+                        </li>
+
+                        <li>
+                            <a
+                                href="https://html.spec.whatwg.org/"
+                                title="Официальная спецификация HTML"
+                            >
+                                Спецификация HTML
+                            </a>
+                        </li>
+                    </ol>
+                </li>
+
+                <li>
+                    <a href="ftp://username:password@ftp.example.com/file.txt">
+                        Файл на FTP-сервере
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Таблица -->
+        <section id="table" class="block">
+            <h2>Таблица</h2>
+
+            <table border="1" cellspacing="0" cellpadding="5"> <!-- Добавил базовые атрибуты для видимости границ -->
                 <thead>
                     <tr>
                         <th>№</th>
@@ -92,35 +468,134 @@ kubsu.ru
                         <th>Оценка</th>
                     </tr>
                 </thead>
+
                 <tbody>
-                    <tr><td>1</td><td>Андрей</td><td>HTML</td><td>5</td></tr>
-                    <tr><td>2</td><td>Иван</td><td>CSS</td><td>4</td></tr>
-                    <tr><td>3</td><td>Мария</td><td>HTML</td><td>5</td></tr>
-                    <tr><td>4</td><td>Елена</td><td>CSS</td><td>4</td></tr>
-                    <tr><td>5</td><td>Сергей</td><td>JavaScript</td><td>5</td></tr>
-                    <tr><td>6</td><td colspan="2">Итоговая оценка группы</td><td>4.6</td></tr>
+                    <tr>
+                        <td>1</td>
+                        <td>Андрей</td>
+                        <td>HTML</td>
+                        <td>5</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Иван</td>
+                        <td>CSS</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Мария</td>
+                        <td>HTML</td>
+                        <td>5</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Елена</td>
+                        <td>CSS</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Сергей</td>
+                        <td>JavaScript</td>
+                        <td>5</td>
+                    </tr>
+                    <tr>
+                        <td>6</td> 
+                        <td colspan="2">Итоговая оценка группы</td>
+                        <td>4.6</td>
+                    </tr>
                 </tbody>
             </table>
         </section>
 
-        <!-- Форма -->
+        <!-- Форма
+
+-->
         <section id="form" class="block">
             <h2>Форма</h2>
+
             <form action="#" method="post" class="contact-form">
-                <p><label for="fullname">ФИО:</label><input type="text" id="fullname" name="fullname" required></p>
-                <p><label for="phone">Телефон:</label><input type="tel" id="phone" name="phone" placeholder="+7 (999) 123-45-67" required></p>
-                <p><label for="email">E-mail:</label><input type="email" id="email" name="email" required></p>
-                <p><label for="birthdate">Дата рождения:</label><input type="date" id="birthdate" name="birthdate" required></p>
+
+                <p>
+                    <label for="fullname">ФИО:</label>
+                    <input
+                        type="text"
+                        id="fullname"
+                        name="fullname"required
+КубГУ
+kubsu.ru
+
+
+>
+                </p>
+
+                <p>
+                    <label for="phone">Телефон:</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="+7 (999) 123-45-67"
+                        required
+                    >
+                </p>
+
+                <p>
+                    <label for="email">E-mail:</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                    >
+                </p>
+
+                <p>
+                    <label for="birthdate">Дата рождения:</label>
+                    <input
+                        type="date"
+                        id="birthdate"
+                        name="birthdate"
+                        required
+                    >
+                </p>
 
                 <fieldset>
                     <legend>Пол:</legend>
-                    <label><input type="radio" name="gender" value="male" required> Мужской</label>
-                    <label><input type="radio" name="gender" value="female"> Женский</label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="gender"
+                            value="male"
+                            required
+                        >
+                        Мужской
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="gender"
+                            value="female"
+                        >
+                        Женский
+                    </label>
                 </fieldset>
 
                 <p>
-                    <label for="languages">Любимый язык программирования:</label>
-                    <select id="languages" name="languages[]" multiple size="6" required>
+                    <label for="languages">
+                        Любимый язык программирования:
+                    </label>
+
+                    <select
+                        id="languages"
+                        name="languages[]"
+                        multiple
+                        size="6"
+                        required
+                    >
                         <option value="Pascal">Pascal</option>
                         <option value="C">C</option>
                         <option value="C++">C++</option>
@@ -133,21 +608,52 @@ kubsu.ru
                         <option value="Prolog">Prolog</option>
                         <option value="Scala">Scala</option>
                     </select>
-                    <small>Для выбора нескольких вариантов удерживайте Ctrl (или Command на macOS).</small>
+
+                    <small>
+                        Для выбора нескольких вариантов удерживайте Ctrl
+                        (или Command на macOS).
+                    </small>
                 </p>
 
-                <p><label for="biography">Биография:</label><textarea id="biography" name="biography" rows="5" cols="40" placeholder="Расскажите о себе..."></textarea></p>
-                <p><label><input type="checkbox" name="contract" value="accepted" required> С контрактом ознакомлен(а)</label></p>
-                <p><button type="submit">Сохранить</button></p>
+                <p>
+                    <label for="biography">Биография:</label>
+                    <textarea
+                        id="biography"
+                        name="biography"
+                        rows="5"
+                        cols="40"
+                        placeholder="Расскажите о себе..."
+                    ></textarea>
+                </p>
+
+                <p>
+                    <label>
+                        <!-- ИСПРАВЛЕНО: добавлен пробел между type="checkbox" и name="contract" -->
+                        <input
+                            type="checkbox" 
+                            name="contract"
+                            value="accepted"
+                            required
+                        >
+
+С контрактом ознакомлен(а)
+                    </label>
+                </p>
+
+                <p>
+                    <button type="submit">Сохранить</button>
+                </p>
+
             </form>
         </section>
+
     </main>
 
     <!-- Подвал -->
     <footer id="footer">
         <div class="container footer-inner">
-            <p>(c) Сергей Синица</p> 
-        </div>
+            <p>(c) Селецкий Андрей</p> </div>
     </footer>
+
 </body>
-</html>">
+</html> shape * {
